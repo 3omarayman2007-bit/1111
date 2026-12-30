@@ -1,0 +1,187 @@
+@use "sass:map";
+
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #2a0e1f;
+  --leaf-fade: #5b2140;
+}
+
+.title {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  margin-top: 50px;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  color: transparent;
+  font-family: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+  font-size: clamp(60px, 14vw, 110px);
+  line-height: 1.1;
+  font-weight: 400;
+  background-image: linear-gradient(
+    100deg,
+    #fff 10%,
+    #ffc2d6 45%,
+    #ff5c8a 70%,
+    #fff8c4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: title-glow 3s ease-in-out infinite;
+}
+
+@keyframes title-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(255, 92, 138, 0.65));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px rgba(255, 92, 138, 0.9))
+      drop-shadow(0 0 42px rgba(255, 182, 193, 0.5));
+  }
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--dark-color);
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.night {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      120% 120% at 50% 118%,
+      rgba(255, 105, 180, 0.3),
+      transparent 62%
+    ),
+    radial-gradient(
+      85% 55% at 50% -10%,
+      rgba(255, 182, 193, 0.25),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      220deg,
+      rgba(0, 0, 0, 0.25) 0px,
+      rgba(0, 0, 0, 0.25) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      189deg,
+      rgba(0, 0, 0, 0.2) 0px,
+      rgba(0, 0, 0, 0.2) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      148deg,
+      rgba(0, 0, 0, 0.2) 0px,
+      rgba(0, 0, 0, 0.2) 19px,
+      transparent 19px,
+      transparent 22px
+    ),
+    linear-gradient(160deg, #1b0b1f 0%, #2a0e1f 40%, #4a1a3a 78%, #7a2d4d 100%);
+  animation: bg-shift 16s ease-in-out infinite alternate;
+}
+
+@keyframes bg-shift {
+  from {
+    filter: hue-rotate(0deg);
+  }
+
+  to {
+    filter: hue-rotate(16deg);
+  }
+}
+
+.flowers {
+  position: relative;
+  z-index: 10;
+  transform: scale(0.9);
+}
+
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+
+  --fl-speed: 0.8s;
+
+  &--1 {
+    animation: moving-flower-1 4s linear infinite;
+    .flower__line {
+      $delay: 0.3s;
+
+      height: 56vmin;
+      animation-delay: $delay;
+
+      &__leaf {
+        &--1 {
+          animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+        }
+
+        &--2 {
+          animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+        }
+
+        &--3 {
+          animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
+        }
+
+        &--4 {
+          animation: blooming-leaf-left var(--fl-speed) 1s backwards;
+        }
+
+        &--5 {
+          animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+        }
+
+        &--6 {
+          animation: blooming-leaf-left var(--fl-speed) 2s backwards;
+        }
+      }
+    }
+  }
+
+  &--2 {
+    left: 50%;
+    transform: rotate(20deg);
+    animation: moving-flower-2 4s linear infinite;
+    .flower__line {
+      height: 46vmin;
+      animation-delay: 0.6s;
+
+      &__leaf {
+        &--1 {
+          animation: blooming-leaf-right var(--fl-speed) 1.9s backwards;
+        }
+
+        &--2 {
+          animation: blooming-leaf-right var(--fl-speed) 1.7s backwards;
+        }
+
+        &--3 {
+          animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+        }
+
+        &--4 {
+          animation:
